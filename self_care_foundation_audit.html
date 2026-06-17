@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--br:#544733;--tan:#b6a088;--cr:#f8f6f1;--dk:#1a1a1a;--md:#5a5a5a;--lt:#888;--bd:rgba(84,71,51,0.15);--bds:rgba(84,71,51,0.3)}
+body{font-family:'Montserrat',sans-serif;background:var(--cr);color:var(--dk)}
+.screen{display:none}.screen.active{display:block}
+.hero{background:var(--br);padding:52px 32px 44px;text-align:center}
+.ey{font-size:10px;letter-spacing:4px;color:var(--tan);text-transform:uppercase;margin-bottom:16px}
+.ht{font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,42px);font-weight:800;color:#fff;line-height:1.1;margin-bottom:12px}
+.ht em{font-style:italic;color:var(--tan)}
+.hs{font-size:14px;color:rgba(255,255,255,0.55);line-height:1.7;max-width:480px;margin:0 auto 32px}
+.hm{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.mp{font-size:11px;color:rgba(255,255,255,0.4);border:0.5px solid rgba(255,255,255,0.15);padding:6px 14px;border-radius:50px}
+.sbtn{background:var(--tan);color:#fff;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:16px 40px;border:none;border-radius:2px;cursor:pointer}
+.pb{height:3px;background:rgba(84,71,51,0.1);position:sticky;top:0;z-index:10;display:none}
+.pf{height:100%;background:var(--br);transition:width .4s}
+.wb{max-width:660px;margin:0 auto;padding:36px 20px 80px}
+.sl{font-size:10px;letter-spacing:3px;color:var(--tan);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.sl::after{content:'';flex:1;height:0.5px;background:var(--bd)}
+.st{font-family:'Playfair Display',serif;font-size:clamp(20px,4vw,30px);font-weight:800;color:var(--br);line-height:1.2;margin-bottom:8px}
+.st em{font-style:italic}
+.si{font-size:14px;color:var(--md);line-height:1.7;margin-bottom:28px}
+.cd{background:#fff;border:0.5px solid var(--bd);border-radius:12px;padding:22px;margin-bottom:14px}
+.cl{font-size:10px;letter-spacing:2px;color:var(--tan);text-transform:uppercase;margin-bottom:8px}
+.cq{font-size:14px;font-weight:500;color:var(--dk);line-height:1.5;margin-bottom:12px}
+textarea,input[type=text]{width:100%;border:1px solid var(--bd);border-radius:6px;padding:11px 13px;font-family:'Montserrat',sans-serif;font-size:14px;color:var(--dk);background:var(--cr);resize:vertical;min-height:76px;outline:none;line-height:1.6}
+textarea:focus,input[type=text]:focus{border-color:var(--br)}
+input[type=text]{min-height:auto;height:42px;resize:none}
+.mo{padding:11px 15px;border:1px solid var(--bd);border-radius:8px;cursor:pointer;font-size:14px;color:var(--dk);background:#fff;margin-bottom:7px;transition:border-color .15s}
+.mo:hover,.mo.sel{border-color:var(--br);background:var(--cr)}
+.mo.sel{font-weight:500}
+.pt{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#fff;background:var(--br);padding:4px 12px;border-radius:2px}
+.sh{font-size:11px;color:var(--lt);margin-bottom:14px}
+.qi{background:var(--cr);border:0.5px solid var(--bd);border-radius:8px;padding:14px 16px;margin-bottom:10px}
+.qq{font-size:13px;color:var(--dk);line-height:1.5;margin-bottom:10px;font-weight:500}
+.qb{display:flex;gap:6px}
+.rb{flex:1;height:38px;border:1px solid var(--bd);background:#fff;font-size:13px;font-weight:600;color:var(--md);cursor:pointer;border-radius:4px;font-family:'Montserrat',sans-serif;transition:all .12s}
+.rb:hover{border-color:var(--br);color:var(--br);background:var(--cr)}
+.rb.on{background:var(--br);border-color:var(--br);color:#fff}
+.ql{display:flex;justify-content:space-between;font-size:10px;color:var(--lt);margin-top:5px}
+.nr{display:flex;justify-content:space-between;align-items:center;margin-top:32px;gap:10px}
+.nb{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:12px 26px;border-radius:2px;cursor:pointer}
+.nb.bk{background:#fff;color:var(--br);border:1px solid var(--bds)}
+.nb.nx{background:var(--br);color:#fff;border:none}
+.dt{display:flex;gap:6px;align-items:center}
+.d{width:7px;height:7px;border-radius:50%;background:var(--bd);border:none;padding:0;cursor:pointer;transition:all .2s}
+.d.dn{background:var(--tan)}.d.ac{background:var(--br);width:20px;border-radius:3px}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.sc{background:#fff;border:0.5px solid var(--bd);border-radius:10px;padding:16px;text-align:center}
+.scl{font-size:10px;letter-spacing:2px;color:var(--tan);text-transform:uppercase;margin-bottom:6px}
+.sn{font-family:'Playfair Display',serif;font-size:30px;font-weight:800;color:var(--br);line-height:1}
+.sm{font-size:11px;color:var(--lt);margin-top:2px}
+.bw{background:var(--cr);border-radius:4px;height:5px;margin-top:8px;overflow:hidden}
+.bf{height:100%;border-radius:4px;background:var(--br);transition:width 1s}
+.ss{font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-top:6px;padding:3px 9px;border-radius:2px;display:inline-block}
+.ss-s{background:#eaf3de;color:#3B6D11}.ss-b{background:#faeeda;color:#854F0B}.ss-t{background:#faece7;color:#993C1D}
+.dv{height:0.5px;background:var(--bd);margin:24px 0}
+.rl{font-size:10px;letter-spacing:3px;color:var(--tan);text-transform:uppercase;margin-bottom:5px}
+.rt{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--br);margin-bottom:12px}
+.rb2{font-size:14px;line-height:1.8;color:var(--dk)}
+.rb2 p{margin-bottom:10px}
+.fs{background:var(--br);border-radius:10px;padding:20px 22px;margin-bottom:16px}
+.fl{font-size:10px;letter-spacing:3px;color:var(--tan);text-transform:uppercase;margin-bottom:7px}
+.ft{font-size:14px;line-height:1.7;color:#fff}
+.ph{border-left:3px solid var(--tan);padding:14px 18px;background:#fff;border-radius:0 8px 8px 0;margin-bottom:10px}
+.pn{font-size:10px;letter-spacing:2px;color:var(--tan);text-transform:uppercase;margin-bottom:5px}
+.pb2{font-size:13px;line-height:1.7;color:var(--md)}
+.cb{background:var(--br);border-radius:12px;padding:36px 28px;text-align:center;margin-top:36px}
+.cy{font-size:10px;letter-spacing:3px;color:var(--tan);text-transform:uppercase;margin-bottom:10px}
+.ct{font-family:'Playfair Display',serif;font-size:clamp(18px,4vw,26px);font-weight:800;color:#fff;margin-bottom:10px;line-height:1.2}
+.cp{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.8;margin-bottom:20px}
+.ca{background:var(--tan);color:#fff;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:13px 32px;border:none;border-radius:2px;cursor:pointer}
+.lw{text-align:center;padding:80px 20px}
+.ld{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tan);margin:0 3px;animation:bo .9s infinite}
+.ld:nth-child(2){animation-delay:.15s}.ld:nth-child(3){animation-delay:.3s}
+@keyframes bo{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}}
+@media(max-width:500px){.sg{grid-template-columns:1fr}.qb{gap:4px}.rb{font-size:12px}}
+</style>
+</head>
+<body>
+
+<div class="pb" id="pb"><div class="pf" id="pf" style="width:0%"></div></div>
+
+<div class="screen active" id="s0">
+  <div class="hero">
+    <div class="ey">Self Caring Co.</div>
+    <h1 class="ht">Your Self-Care <em>Foundation Audit</em></h1>
+    <p class="hs">A personalized look at where you're at across Self Care, Boundaries, and Confidence — plus your 90-day plan for what's next.</p>
+    <div class="hm">
+      <div class="mp">◷ 10–15 minutes</div>
+      <div class="mp">◈ 4 sections</div>
+      <div class="mp">✦ Report generated for you</div>
+    </div>
+    <button class="sbtn" onclick="go(1)">Begin your audit →</button>
+  </div>
+</div>
+
+<div class="screen" id="s1">
+  <div class="wb">
+    <div class="sl">Section 01 of 04</div>
+    <h2 class="st">A little about <em>you</em></h2>
+    <p class="si">Before we look at the pillars, tell us a bit about your life right now. This shapes how your report reads.</p>
+    <div class="cd"><div class="cl">Your name</div><div class="cq">What's your first name?</div><input type="text" id="i-name" placeholder="First name…"></div>
+    <div class="cd"><div class="cl">Your day to day</div><div class="cq">How would you describe your day-to-day life right now?</div><textarea id="i-life" placeholder="Write your thoughts here…"></textarea></div>
+    <div class="cd">
+      <div class="cl">Your situation</div>
+      <div class="cq">Who are you managing life for right now?</div>
+      <div id="sit-g">
+        <div class="mo" data-grp="sit">Just myself</div>
+        <div class="mo" data-grp="sit">Myself and a partner</div>
+        <div class="mo" data-grp="sit">Myself and children</div>
+        <div class="mo" data-grp="sit">Myself, a partner, and children</div>
+        <div class="mo" data-grp="sit">Other family members or dependants</div>
+      </div>
+    </div>
+    <div class="cd"><div class="cl">What gets in the way</div><div class="cq">What gets in the way of time and energy for yourself the most?</div><textarea id="i-barrier" placeholder="Write your thoughts here…"></textarea></div>
+    <div class="cd"><div class="cl">What you want</div><div class="cq">What would having more time and energy for yourself actually mean for you?</div><textarea id="i-desire" placeholder="Write your thoughts here…"></textarea></div>
+    <div class="nr">
+      <button class="nb bk" onclick="go(0)">← Back</button>
+      <div class="dt" id="d1"></div>
+      <button class="nb nx" onclick="go(2)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="s2">
+  <div class="wb">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <div class="sl" style="flex:1;margin-bottom:0">Section 02 of 04</div>
+      <div class="pt">Self Care</div>
+    </div>
+    <h2 class="st"><em>Self Care</em> Pillar</h2>
+    <p class="si">Rate how true each statement feels for you right now. There are no right or wrong answers.</p>
+    <div class="cd"><div class="sh">1 = Not at all true &nbsp;·&nbsp; 4 = Always true</div><div id="sc-wrap"></div></div>
+    <div class="nr">
+      <button class="nb bk" onclick="go(1)">← Back</button>
+      <div class="dt" id="d2"></div>
+      <button class="nb nx" onclick="go(3)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="s3">
+  <div class="wb">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <div class="sl" style="flex:1;margin-bottom:0">Section 03 of 04</div>
+      <div class="pt">Boundaries</div>
+    </div>
+    <h2 class="st"><em>Boundaries</em> Pillar</h2>
+    <p class="si">Rate how true each statement feels for you right now.</p>
+    <div class="cd"><div class="sh">1 = Not at all true &nbsp;·&nbsp; 4 = Always true</div><div id="b-wrap"></div></div>
+    <div class="nr">
+      <button class="nb bk" onclick="go(2)">← Back</button>
+      <div class="dt" id="d3"></div>
+      <button class="nb nx" onclick="go(4)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="s4">
+  <div class="wb">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <div class="sl" style="flex:1;margin-bottom:0">Section 04 of 04</div>
+      <div class="pt">Confidence</div>
+    </div>
+    <h2 class="st"><em>Confidence</em> Pillar</h2>
+    <p class="si">Rate how true each statement feels for you right now.</p>
+    <div class="cd"><div class="sh">1 = Not at all true &nbsp;·&nbsp; 4 = Always true</div><div id="c-wrap"></div></div>
+    <div class="nr">
+      <button class="nb bk" onclick="go(3)">← Back</button>
+      <div class="dt" id="d4"></div>
+      <button class="nb nx" onclick="genReport()">Generate my report →</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="s5">
+  <div class="wb">
+    <div class="lw">
+      <div style="margin-bottom:20px"><span class="ld"></span><span class="ld"></span><span class="ld"></span></div>
+      <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--br);margin-bottom:10px">Generating your report</div>
+      <div style="font-size:13px;color:var(--md);line-height:1.7">Putting together your personalised Foundation Report.<br>This takes about 20–30 seconds.</div>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="s6">
+  <div class="wb">
+    <div class="sl" style="margin-bottom:14px">Your results</div>
+    <h2 class="st">Your <em>Foundation Report</em></h2>
+    <div id="rname" style="font-size:14px;color:var(--md);margin-bottom:24px"></div>
+    <div class="sg">
+      <div class="sc"><div class="scl">Self Care</div><div class="sn" id="r-sc">—</div><div class="sm">out of 28</div><div class="bw"><div class="bf" id="rb-sc" style="width:0%"></div></div><div id="rs-sc" class="ss"></div></div>
+      <div class="sc"><div class="scl">Boundaries</div><div class="sn" id="r-b">—</div><div class="sm">out of 16</div><div class="bw"><div class="bf" id="rb-b" style="width:0%"></div></div><div id="rs-b" class="ss"></div></div>
+      <div class="sc"><div class="scl">Confidence</div><div class="sn" id="r-c">—</div><div class="sm">out of 28</div><div class="bw"><div class="bf" id="rb-c" style="width:0%"></div></div><div id="rs-c" class="ss"></div></div>
+    </div>
+    <div class="dv"></div>
+    <div id="rp-welcome"></div>
+    <div class="dv"></div>
+    <div id="rp-sc"></div>
+    <div class="dv"></div>
+    <div id="rp-b"></div>
+    <div class="dv"></div>
+    <div id="rp-c"></div>
+    <div class="dv"></div>
+    <div id="rp-overall"></div>
+    <div class="dv"></div>
+    <div class="sl" style="margin-bottom:10px">Your 90-day plan</div>
+    <h3 style="font-family:'Playfair Display',serif;font-size:20px;color:var(--br);margin-bottom:14px">What's next</h3>
+    <div id="rp-plan"></div>
+    <div class="cb">
+      <div class="cy">Ready to go deeper?</div>
+      <div class="ct">The Self Care Studio is where this becomes your life.</div>
+      <div class="cp">Courses, tools, and a community built around Self Care, Boundaries, and Confidence.</div>
+      <button class="ca">Join the Studio →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const WORKER_URL = 'https://selfcareaudit.dholmes127.workers.dev';
+
+const QS = {
+  sc: [
+    "I believe I'm worthy of love, care, and good things.",
+    "I invest time and energy into myself without guilt.",
+    "I regularly celebrate my achievements, big or small.",
+    "I feel guilty when asking for help or support.",
+    "I feel the need to prove my worth to myself and others.",
+    "I give myself grace when I make mistakes.",
+    "I speak kindly to myself, even when I'm struggling."
+  ],
+  b: [
+    "I present myself in a way that makes me feel confident and empowered.",
+    "I follow through on the promises I make to myself.",
+    "I respect my own time, energy, and voice and expect others to do the same.",
+    "I'm able to walk away from people or situations that don't align with my values."
+  ],
+  c: [
+    'I feel pressure to constantly improve or "fix" myself to feel lovable.',
+    "I often feel the need to hide or change who I am to be liked or accepted.",
+    "I regularly reflect on my thoughts, emotions, and behaviours to better understand myself.",
+    "I feel clear about who I am, my values, and what I want out of life.",
+    "I can tell when something feels aligned vs. out of sync for me.",
+    "I often seek new experiences because they help me learn more about who I am.",
+    "I tend to ignore or suppress my deeper wants and needs."
+  ]
+};
+
+const R = {};
+let sitVal = '';
+
+function buildScales(pillar, containerId) {
+  var wrap = document.getElementById(containerId);
+  wrap.innerHTML = '';
+  QS[pillar].forEach(function(q, i) {
+    var key = pillar + (i + 1);
+    var div = document.createElement('div');
+    div.className = 'qi';
+    div.setAttribute('data-key', key);
+    div.innerHTML = '<div class="qq">' + q + '</div>' +
+      '<div class="qb">' +
+      '<button class="rb' + (R[key]===1?' on':'') + '" data-val="1">1</button>' +
+      '<button class="rb' + (R[key]===2?' on':'') + '" data-val="2">2</button>' +
+      '<button class="rb' + (R[key]===3?' on':'') + '" data-val="3">3</button>' +
+      '<button class="rb' + (R[key]===4?' on':'') + '" data-val="4">4</button>' +
+      '</div>' +
+      '<div class="ql"><span>Not at all true</span><span>Always true</span></div>';
+    wrap.appendChild(div);
+  });
+}
+
+document.addEventListener('click', function(e) {
+  if (e.target.classList.contains('rb')) {
+    var btn = e.target;
+    var qi = btn.closest('.qi');
+    if (!qi) return;
+    var key = qi.dataset.key;
+    var val = parseInt(btn.dataset.val);
+    R[key] = val;
+    qi.querySelectorAll('.rb').forEach(function(b) {
+      b.classList.toggle('on', parseInt(b.dataset.val) === val);
+    });
+  }
+  if (e.target.classList.contains('mo')) {
+    var el = e.target;
+    document.querySelectorAll('.mo[data-grp="sit"]').forEach(function(o) { o.classList.remove('sel'); });
+    el.classList.add('sel');
+    sitVal = el.textContent.trim();
+  }
+});
+
+function go(n) {
+  document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
+  document.getElementById('s' + n).classList.add('active');
+  window.scrollTo(0, 0);
+  document.getElementById('pb').style.display = n === 0 ? 'none' : 'block';
+  document.getElementById('pf').style.width = Math.round((n / 5) * 100) + '%';
+  renderDots(n);
+  if (n === 2) buildScales('sc', 'sc-wrap');
+  if (n === 3) buildScales('b', 'b-wrap');
+  if (n === 4) buildScales('c', 'c-wrap');
+}
+
+function renderDots(active) {
+  for (var s = 1; s <= 4; s++) {
+    var el = document.getElementById('d' + s);
+    if (!el) continue;
+    el.innerHTML = [1,2,3,4].map(function(i) {
+      var cls = 'd' + (i === active ? ' ac' : i < active ? ' dn' : '');
+      return '<div class="' + cls + '" onclick="go(' + i + ')"></div>';
+    }).join('');
+  }
+}
+
+function calcScore(pillar, n) {
+  var t = 0;
+  for (var i = 1; i <= n; i++) t += R[pillar + i] || 0;
+  return t;
+}
+
+function getStatus(score, max) {
+  var p = score / max * 100;
+  return p >= 75 ? 'Strong' : p >= 50 ? 'Building' : 'Needs Tending';
+}
+
+function stCls(s) {
+  return s === 'Strong' ? 'ss ss-s' : s === 'Building' ? 'ss ss-b' : 'ss ss-t';
+}
+
+function paras(text) {
+  return (text || '').split('\n').filter(function(p) { return p.trim(); }).map(function(p) { return '<p>' + p + '</p>'; }).join('');
+}
+
+function buildPrompt(sc, b, c, total, scs, bs, cs) {
+  var name = document.getElementById('i-name').value || 'there';
+  var life = document.getElementById('i-life').value || 'not shared';
+  var barrier = document.getElementById('i-barrier').value || 'not shared';
+  var desire = document.getElementById('i-desire').value || 'not shared';
+  var sit = sitVal || 'not shared';
+  var scA = QS.sc.map(function(q,i) { return '- ' + q + ': ' + (R['sc'+(i+1)]||0) + '/4'; }).join('\n');
+  var bA = QS.b.map(function(q,i) { return '- ' + q + ': ' + (R['b'+(i+1)]||0) + '/4'; }).join('\n');
+  var cA = QS.c.map(function(q,i) { return '- ' + q + ': ' + (R['c'+(i+1)]||0) + '/4'; }).join('\n');
+
+  return 'You are a warm, direct copywriter for Self Caring Co. by Destiny Holmes. Casual, punchy, empathetic. Use "you"/"your". Never say: journey, empower, unlock, unleash, holistic, worth naming. Complete sentences only. Low scores = neglected not broken.\n\nName: ' + name + '\nScores: Self Care ' + sc + '/28 (' + scs + '), Boundaries ' + b + '/16 (' + bs + '), Confidence ' + c + '/28 (' + cs + '), Total ' + total + '/72\nStrong=75%+, Building=50-74%, Needs Tending=below 50%\n\nLife: ' + life + ' | Situation: ' + sit + ' | Barrier: ' + barrier + ' | Desire: ' + desire + '\n\nSelf Care answers:\n' + scA + '\nBoundaries answers:\n' + bA + '\nConfidence answers:\n' + cA + '\n\nCourses: Self Care->14 Day Self Care Challenge, The Idea Collection, Rituals Not Routines | Boundaries->Boundaries 101, Personal Standards Playbook, Before You Set That Boundary | Confidence->Collected Confidence, 10 Day Confidence Challenge | Home/Rituals if barrier->Rituals Not Routines, Everyday Self Care, The Self Care Reset\n\nReturn ONLY valid JSON, no markdown, no text outside JSON, use literal newline \\n between paragraphs inside string values:\n{"welcome":"3-4 short paras. Greet ' + name + '. Acknowledge she stopped to look honestly at where she\'s at. Three pillars = snapshot not verdict. End: support available inside Self Care Studio if she wants it.","sc":"Self Care section. Score+status in plain language. Reference 1-2 specific statements. Intake only if relevant. End with one concrete action sentence.","b":"Boundaries section same structure.","c":"Confidence section same structure.","overall":"100-150 words across all three pillars. Name any pattern. Observational and kind.","first_step":"One concrete action TODAY. Not a paid product. Under 10 min. Tied to lowest-scoring pillar. Real action not just noticing.","phase1":"Phase name then 2-3 sentences on focus and specific courses for her answers. End: By day 30...","phase2":"Days 31-60 same structure.","phase3":"Days 61-90 same structure."}';
+}
+
+async function genReport() {
+  go(5);
+  var sc = calcScore('sc', 7), b = calcScore('b', 4), c = calcScore('c', 7);
+  var total = sc + b + c;
+  var scs = getStatus(sc, 28), bs = getStatus(b, 16), cs = getStatus(c, 28);
+  var name = document.getElementById('i-name').value || 'there';
+
+  document.getElementById('r-sc').textContent = sc;
+  document.getElementById('r-b').textContent = b;
+  document.getElementById('r-c').textContent = c;
+  document.getElementById('rb-sc').style.width = Math.round(sc / 28 * 100) + '%';
+  document.getElementById('rb-b').style.width = Math.round(b / 16 * 100) + '%';
+  document.getElementById('rb-c').style.width = Math.round(c / 28 * 100) + '%';
+  function setSt(id, st) { var el = document.getElementById(id); el.textContent = st; el.className = stCls(st); }
+  setSt('rs-sc', scs); setSt('rs-b', bs); setSt('rs-c', cs);
+  document.getElementById('rname').textContent = 'Prepared for ' + name;
+
+  try {
+    var resp = await fetch(WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 2500,
+        messages: [{ role: 'user', content: buildPrompt(sc, b, c, total, scs, bs, cs) }]
+      })
+    });
+    var data = await resp.json();
+    var raw = data.content && data.content[0] ? data.content[0].text : '{}';
+    var r = JSON.parse(raw.replace(/```json|```/g, '').trim());
+
+    document.getElementById('rp-welcome').innerHTML = '<div class="rb2">' + paras(r.welcome) + '</div>';
+    document.getElementById('rp-sc').innerHTML = '<div class="rl">Pillar One</div><div class="rt">Self Care</div><div class="rb2">' + paras(r.sc) + '</div>';
+    document.getElementById('rp-b').innerHTML = '<div class="rl">Pillar Two</div><div class="rt">Boundaries</div><div class="rb2">' + paras(r.b) + '</div>';
+    document.getElementById('rp-c').innerHTML = '<div class="rl">Pillar Three</div><div class="rt">Confidence</div><div class="rb2">' + paras(r.c) + '</div>';
+    document.getElementById('rp-overall').innerHTML = '<div class="rl">The bigger picture</div><div class="rt">What the three pillars say together</div><div class="rb2">' + paras(r.overall) + '</div>';
+    document.getElementById('rp-plan').innerHTML =
+      '<div class="fs"><div class="fl">First step — do this today</div><div class="ft">' + (r.first_step||'') + '</div></div>' +
+      '<div class="ph"><div class="pn">Days 1-30</div><div class="pb2">' + (r.phase1||'') + '</div></div>' +
+      '<div class="ph"><div class="pn">Days 31-60</div><div class="pb2">' + (r.phase2||'') + '</div></div>' +
+      '<div class="ph"><div class="pn">Days 61-90</div><div class="pb2">' + (r.phase3||'') + '</div></div>';
+    go(6);
+  } catch(err) {
+    document.getElementById('s5').innerHTML = '<div class="wb"><div class="lw"><div style="font-family:\'Playfair Display\',serif;font-size:20px;color:var(--br);margin-bottom:10px">Something went wrong</div><div style="font-size:13px;color:var(--md);margin-bottom:20px">' + (err.message||'Please try again.') + '</div><button class="nb nx" onclick="go(4)">← Go back</button></div></div>';
+  }
+}
+</script>
+</body>
+</html>
